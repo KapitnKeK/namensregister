@@ -1,0 +1,554 @@
+{
+ "cf": [
+  {
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "A",
+   "inhalt": "203.0.113.10",
+   "proxied": false,
+   "ttl": 300
+  },
+  {
+   "zone": "example.com",
+   "name": "turn.example.com",
+   "typ": "A",
+   "inhalt": "203.0.113.57",
+   "proxied": false,
+   "ttl": 60
+  },
+  {
+   "zone": "example.com",
+   "name": "turn.example.com",
+   "typ": "AAAA",
+   "inhalt": "2001:db8::1",
+   "proxied": false,
+   "ttl": 60
+  },
+  {
+   "zone": "example.com",
+   "name": "chat.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "dns.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "home.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "sso.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "photos.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "app.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "matrix.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "play.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "cloud.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "panel.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "planner.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "games.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "rsend.example.com",
+   "typ": "CNAME",
+   "inhalt": "rsend-euw1.forge.rmta.net",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "send.example.com",
+   "typ": "CNAME",
+   "inhalt": "send.forge.rmta.net",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "terminal.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "vault.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "wiki.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "node2.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "node1.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx3.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx2.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx1.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "TXT",
+   "inhalt": "\"v=spf1 include:_spf.mail.example.net ~all",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "cf2024-1._domainkey.example.com",
+   "typ": "TXT",
+   "inhalt": "\"v=DKIM1; h=sha256; k=rsa; p…",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.com",
+   "name": "resend._domainkey.example.com",
+   "typ": "TXT",
+   "inhalt": "\"p=MIGfMA0GCSqGSIb3DQEBAQUAA…",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "zone": "example.net",
+   "name": "example.net",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "zone": "example.net",
+   "name": "map.example.net",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  }
+ ],
+ "tn": {
+  "movies.lan.example": "198.51.100.162",
+  "panel.example.com": "198.51.100.215",
+  "games.example.com": "198.51.100.215",
+  "example.com": "198.51.100.215",
+  "homehub.lan.example": "198.51.100.110",
+  "dns1.lan.example": "198.51.100.103",
+  "vault.example.com": "198.51.100.215",
+  "gallery.lan.example": "198.51.100.210",
+  "node-b.lan.example": "198.51.100.20",
+  "chat.example.com": "198.51.100.215",
+  "node1.example.com": "198.51.100.215",
+  "backup.lan.example": "198.51.100.106",
+  "matrix.example.com": "198.51.100.215",
+  "archive.lan.example": "198.51.100.101",
+  "watch.lan.example": "198.51.100.120",
+  "agent.lan.example": "198.51.100.102",
+  "chatold.lan.example": "198.51.100.156",
+  "model.lan.example": "198.51.100.220",
+  "monitor.example.com": "198.51.100.120",
+  "box.lan.example": "198.51.100.150",
+  "login.lan.example": "198.51.100.104",
+  "tools.lan.example": "198.51.100.102",
+  "media.lan.example": "198.51.100.165",
+  "photos.example.com": "198.51.100.215",
+  "dns.example.com": "198.51.100.215",
+  "node-a.lan.example": "198.51.100.10",
+  "charger.lan.example": "198.51.100.107",
+  "cloud.example.com": "198.51.100.215",
+  "node2.example.com": "198.51.100.215",
+  "files.lan.example": "198.51.100.155",
+  "gpu.lan.example": "198.51.100.220",
+  "download.lan.example": "198.51.100.160",
+  "names.lan.example": "198.51.100.230",
+  "series.lan.example": "198.51.100.163",
+  "budget.example.com": "198.51.100.215",
+  "messenger.lan.example": "198.51.100.105",
+  "video.example.com": "198.51.100.215",
+  "terminal.example.com": "198.51.100.215",
+  "sso.example.com": "198.51.100.215",
+  "vpn.lan.example": "198.51.100.108",
+  "portal.lan.example": "198.51.100.100"
+ },
+ "npm": [
+  {
+   "id": 9,
+   "name": "example.com",
+   "schema": "http",
+   "host": "198.51.100.100",
+   "port": 3000,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 25,
+   "name": "chat.example.com",
+   "schema": "http",
+   "host": "198.51.100.176",
+   "port": 80,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 27,
+   "name": "budget.example.com",
+   "schema": "http",
+   "host": "198.51.100.191",
+   "port": 5006,
+   "listen": [
+    1
+   ],
+   "typ": "custom",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 21,
+   "name": "home.example.com",
+   "schema": "http",
+   "host": "198.51.100.110",
+   "port": 8123,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 15,
+   "name": "sso.example.com",
+   "schema": "http",
+   "host": "198.51.100.104",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 12,
+   "name": "photos.example.com",
+   "schema": "http",
+   "host": "198.51.100.210",
+   "port": 2283,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 29,
+   "name": "api.example.com",
+   "schema": "http",
+   "host": "198.51.100.170",
+   "port": 8750,
+   "listen": [
+    1
+   ],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 28,
+   "name": "app.example.com",
+   "schema": "http",
+   "host": "198.51.100.179",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 20,
+   "name": "map.example.net",
+   "schema": "http",
+   "host": "198.51.100.240",
+   "port": 8100,
+   "listen": [],
+   "typ": "public",
+   "cert": 3,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 22,
+   "name": "video.example.com",
+   "schema": "http",
+   "host": "198.51.100.173",
+   "port": 8081,
+   "listen": [
+    1
+   ],
+   "typ": "custom",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 1,
+   "name": "cloud.example.com",
+   "schema": "https",
+   "host": "198.51.100.155",
+   "port": 443,
+   "listen": [],
+   "typ": "public",
+   "cert": 1,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 13,
+   "name": "panel.example.com",
+   "schema": "http",
+   "host": "198.51.100.109",
+   "port": 80,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 26,
+   "name": "planner.example.com",
+   "schema": "http",
+   "host": "198.51.100.178",
+   "port": 8080,
+   "listen": [
+    3
+   ],
+   "typ": "custom",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 23,
+   "name": "games.example.com",
+   "schema": "http",
+   "host": "198.51.100.185",
+   "port": 8180,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 18,
+   "name": "terminal.example.com",
+   "schema": "http",
+   "host": "198.51.100.174",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 17,
+   "name": "vault.example.com",
+   "schema": "http",
+   "host": "198.51.100.113",
+   "port": 80,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 24,
+   "name": "wiki.example.com",
+   "schema": "http",
+   "host": "198.51.100.250",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 14,
+   "name": "node1.example.com",
+   "schema": "http",
+   "host": "198.51.100.109",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  },
+  {
+   "id": 19,
+   "name": "node2.example.com",
+   "schema": "http",
+   "host": "198.51.100.240",
+   "port": 8080,
+   "listen": [],
+   "typ": "public",
+   "cert": 2,
+   "ssl": true,
+   "aktiv": true
+  }
+ ],
+ "acl": {
+  "1": "Lan Only",
+  "3": "planner.example.com (Basic-Auth)",
+  "2": "test mac"
+ },
+ "certs": [
+  {
+   "id": 2,
+   "domains": [
+    "example.com",
+    "*.example.com"
+   ],
+   "tage": 5
+  },
+  {
+   "id": 3,
+   "domains": [
+    "map.example.net"
+   ],
+   "tage": 5
+  },
+  {
+   "id": 1,
+   "domains": [
+    "cloud.example.com"
+   ],
+   "tage": 6
+  }
+ ]
+}

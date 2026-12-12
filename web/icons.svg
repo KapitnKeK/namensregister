@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<!-- Eigener Satz „Namensregister": 24er Raster, Linien 1,6 px (per CSS: svg.i), quadratische Enden, spitze Ecken. Keine Füllungen. -->
+<symbol id="register" viewBox="0 0 24 24"><path d="M3 5h8v15H3z M13 5h8v15h-8z M5.5 9h3 M5.5 12.5h3 M15.5 9h3 M15.5 12.5h3"/></symbol>
+<symbol id="wolke" viewBox="0 0 24 24"><path d="M3 18v-4h3v-3h4V7h5v4h3v3h3v4z"/></symbol>
+<symbol id="rack" viewBox="0 0 24 24"><path d="M3 4h18v6H3z M3 14h18v6H3z M7 7h.01 M7 17h.01 M11 7h7 M11 17h7"/></symbol>
+<symbol id="weiche" viewBox="0 0 24 24"><path d="M3 12h7 M14 12h7 M10 4v16 M14 4v16 M18 9l3 3-3 3"/></symbol>
+<symbol id="siegel" viewBox="0 0 24 24"><path d="M5 3h14v12H5z M8.5 9l2.5 2.5L15.5 7 M9 15v6l3-2 3 2v-6"/></symbol>
+<symbol id="schluessel" viewBox="0 0 24 24"><path d="M3 21v-6h6v6z M9 15L20 4 M16 8l3 3 M12.5 11.5l2.5 2.5"/></symbol>
+<symbol id="haus" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6"/></symbol>
+<symbol id="kompass" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M16 8l-2.2 5.8L8 16l2.2-5.8z"/></symbol>
+<symbol id="uhr" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v5.5l3.5 2"/></symbol>
+<symbol id="lupe" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z M15.5 15.5L21 21"/></symbol>
+<symbol id="stift" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z M13.5 6.5l4 4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
+<symbol id="papierkorb" viewBox="0 0 24 24"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6"/></symbol>
+<symbol id="warnung" viewBox="0 0 24 24"><path d="M12 3L2 21h20z M12 10v5 M12 18h.01"/></symbol>
+<symbol id="haken" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="kreuz" viewBox="0 0 24 24"><path d="M5 5l14 14 M19 5L5 19"/></symbol>
+<symbol id="abgleich" viewBox="0 0 24 24"><path d="M4 8h14 M14 4l4 4-4 4 M20 16H6 M10 12l-4 4 4 4"/></symbol>
+<symbol id="schild" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5L15.5 10"/></symbol>
+<symbol id="feder" viewBox="0 0 24 24"><path d="M4 20C5.5 11 10 5 20 4c-.5 9-5.5 14.500-16 16z M4 20l9-9"/></symbol>
+<symbol id="rueckspul" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800 M4 4v5h5 M12 8v4.500l3 1.500"/></symbol>
+<symbol id="schloss" viewBox="0 0 24 24"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v3"/></symbol>
+<symbol id="regler" viewBox="0 0 24 24"><path d="M3 6h9 M16 6h5 M12 4h4v4h-4z M3 12h4 M11 12h10 M7 10h4v4H7z M3 18h12 M19 18h2 M15 16h4v4h-4z"/></symbol>
+<symbol id="pfeil-rechts" viewBox="0 0 24 24"><path d="M4 12h16 M14 6l6 6-6 6"/></symbol>
+<symbol id="pfeil-links" viewBox="0 0 24 24"><path d="M20 12H4 M10 6l-6 6 6 6"/></symbol>
+<symbol id="abmelden" viewBox="0 0 24 24"><path d="M10 4H4v16h6 M9 12h12 M17 8l4 4-4 4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.500V19l-4 2v-7.500z"/></symbol>
+<symbol id="neu" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M15 3v4h4 M12 11v6 M9 14h6"/></symbol>
+<symbol id="auge" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/></symbol>
+<symbol id="sonne" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M12 2v2.500 M12 19.500V22 M2 12h2.500 M19.500 12H22 M5 5l1.800 1.800 M17.200 17.200L19 19 M5 19l1.800-1.800 M17.200 6.800L19 5"/></symbol>
+<symbol id="mond" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 21h16"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4 M9 17H7a5 5 0 0 1 0-10h2 M15 7h2a5 5 0 0 1 0 10h-2"/></symbol>
+<symbol id="netz" viewBox="0 0 24 24"><path d="M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4 M6 16v-4h12v4"/></symbol>
+<symbol id="m-ok" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 12.500l3 3L16.500 9"/></symbol>
+<symbol id="m-fehlt" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></symbol>
+<symbol id="m-abw" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M12 7.500v5.500 M12 16.500h.01"/></symbol>
+<symbol id="m-nr" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 8l8 8 M16 8l-8 8"/></symbol>
+<symbol id="mehr" viewBox="0 0 24 24"><path d="M4 10.5h3v3H4z M10.5 10.5h3v3h-3z M17 10.5h3v3h-3z"/></symbol>
+<symbol id="kopie" viewBox="0 0 24 24"><path d="M8 8h12v13H8z M4 16V3h12v3"/></symbol>
+<symbol id="wuerfel" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8"/></symbol>
+</svg>

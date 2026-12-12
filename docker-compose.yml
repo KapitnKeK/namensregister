@@ -1,0 +1,21 @@
+# Betrieb mit echten Systemen. Vorher: cp config.example.yaml config.yaml, cp .env.example .env, beides ausfüllen.
+services:
+  namensregister:
+    build: {context: ., dockerfile: deploy/Dockerfile}
+    image: namensregister:0.1.0
+    restart: unless-stopped
+    ports: ["${PORT:-8780}:8780"]
+    env_file: .env
+    environment:
+      DNSMASTER_CONFIG: /config/config.yaml
+      DNSMASTER_DB: /data/namensregister.sqlite
+      DNSMASTER_WEB: /app/web
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  data: {}

@@ -1,0 +1,114 @@
+# Namensregister in Kubernetes — Beispiel mit Platzhaltern (RFC 5737). Anpassen: Namespace, Image, Adressen, Speicherklasse.
+# Secrets NICHT hier: kubectl -n namensregister create secret generic namensregister-secrets --from-env-file=.env
+# Konfiguration: kubectl -n namensregister create configmap namensregister-config --from-file=config.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: namensregister
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: namensregister-data, namespace: namensregister}
+spec:
+  accessModes: [ReadWriteOnce]
+  # storageClassName: <deine Klasse>
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: namensregister, namespace: namensregister, labels: {app: namensregister}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}          # SQLite: genau ein Schreiber
+  selector: {matchLabels: {app: namensregister}}
+  template:
+    metadata: {labels: {app: namensregister}}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: namensregister
+          image: namensregister:0.1.0                      # eigenes Image bauen und in deine Registry schieben
+          ports: [{containerPort: 8780}]
+          env:
+            - {name: DNSMASTER_CONFIG, value: /config/config.yaml}
+            - {name: DNSMASTER_DB, value: /data/namensregister.sqlite}
+            - {name: DNSMASTER_WEB, value: /app/web}
+          envFrom: [{secretRef: {name: namensregister-secrets}}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+            - {name: config, mountPath: /config, readOnly: true}
+          readinessProbe: {httpGet: {path: /gesund, port: 8780}, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /gesund, port: 8780}, initialDelaySeconds: 20, periodSeconds: 30}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+      volumes:
+        - {name: data, persistentVolumeClaim: {claimName: namensregister-data}}
+        - {name: tmp, emptyDir: {}}
+        - {name: config, configMap: {name: namensregister-config}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: namensregister, namespace: namensregister}
+spec:
+  type: ClusterIP                       # davor Ingress oder Reverse-Proxy; nur im internen Netz erreichbar machen
+  selector: {app: namensregister}
+  ports: [{port: 8780, targetPort: 8780}]
+---
+# Netzwerkregeln: alles zu, nur Nötiges auf. Adressen sind Platzhalter.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-ingress, namespace: namensregister}
+spec: {podSelector: {}, policyTypes: [Ingress]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: zugriff-intern, namespace: namensregister}
+spec:
+  podSelector: {matchLabels: {app: namensregister}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - ipBlock: {cidr: 192.0.2.0/24}          # dein internes Netz / Reverse-Proxy
+      ports: [{port: 8780, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ausgang, namespace: namensregister}
+spec:
+  podSelector: {matchLabels: {app: namensregister}}
+  policyTypes: [Egress]
+  egress:
+    - to:                                         # Namensauflösung im Cluster
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+    - to:                                         # Cloudflare-API: öffentlich, nur HTTPS, keine privaten Netze
+        - ipBlock: {cidr: 0.0.0.0/0, except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]}
+      ports: [{port: 443, protocol: TCP}]
+    - to:                                         # Technitium: API (HTTPS 53443) und Namensabfrage
+        - ipBlock: {cidr: 192.0.2.53/32}
+        - ipBlock: {cidr: 192.0.2.54/32}
+      ports: [{port: 53443, protocol: TCP}, {port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+    - to:                                         # NPMplus: Verwaltung (81) und Prüfungen über den Proxy (443)
+        - ipBlock: {cidr: 192.0.2.10/32}
+      ports: [{port: 81, protocol: TCP}, {port: 443, protocol: TCP}]
+    - to:                                         # Anmeldedienst (OIDC)
+        - ipBlock: {cidr: 192.0.2.20/32}
+      ports: [{port: 443, protocol: TCP}, {port: 8080, protocol: TCP}]

@@ -1,0 +1,370 @@
+{
+ "hosts": [
+  {
+   "id": 9,
+   "domain_names": [
+    "example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.100",
+   "forward_port": 3000,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 25,
+   "domain_names": [
+    "chat.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.176",
+   "forward_port": 80,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 27,
+   "domain_names": [
+    "budget.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.191",
+   "forward_port": 5006,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "custom",
+   "npmplus_access_list_ids": [
+    1
+   ],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 21,
+   "domain_names": [
+    "home.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.110",
+   "forward_port": 8123,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 15,
+   "domain_names": [
+    "sso.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.104",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 12,
+   "domain_names": [
+    "photos.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.210",
+   "forward_port": 2283,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 29,
+   "domain_names": [
+    "api.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.170",
+   "forward_port": 8750,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [
+    1
+   ],
+   "allow_websocket_upgrade": false
+  },
+  {
+   "id": 28,
+   "domain_names": [
+    "app.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.179",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": false
+  },
+  {
+   "id": 20,
+   "domain_names": [
+    "map.example.net"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.240",
+   "forward_port": 8100,
+   "certificate_id": 3,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 22,
+   "domain_names": [
+    "video.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.173",
+   "forward_port": 8081,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "custom",
+   "npmplus_access_list_ids": [
+    1
+   ],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 1,
+   "domain_names": [
+    "cloud.example.com"
+   ],
+   "forward_scheme": "https",
+   "forward_host": "198.51.100.155",
+   "forward_port": 443,
+   "certificate_id": 1,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 13,
+   "domain_names": [
+    "panel.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.109",
+   "forward_port": 80,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 26,
+   "domain_names": [
+    "planner.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.178",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "custom",
+   "npmplus_access_list_ids": [
+    3
+   ],
+   "allow_websocket_upgrade": false
+  },
+  {
+   "id": 23,
+   "domain_names": [
+    "games.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.185",
+   "forward_port": 8180,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 18,
+   "domain_names": [
+    "terminal.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.174",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 17,
+   "domain_names": [
+    "vault.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.113",
+   "forward_port": 80,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 24,
+   "domain_names": [
+    "wiki.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.250",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 14,
+   "domain_names": [
+    "node1.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.109",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  },
+  {
+   "id": 19,
+   "domain_names": [
+    "node2.example.com"
+   ],
+   "forward_scheme": "http",
+   "forward_host": "198.51.100.240",
+   "forward_port": 8080,
+   "certificate_id": 2,
+   "ssl_forced": true,
+   "enabled": true,
+   "access_list_id": 0,
+   "npmplus_access_list_type": "public",
+   "npmplus_access_list_ids": [],
+   "allow_websocket_upgrade": true
+  }
+ ],
+ "weiterleitungen": [],
+ "listen": [
+  {
+   "id": 1,
+   "name": "Lan Only"
+  },
+  {
+   "id": 3,
+   "name": "planner.example.com (Basic-Auth)"
+  },
+  {
+   "id": 2,
+   "name": "test mac"
+  }
+ ],
+ "zertifikate": [
+  {
+   "id": 2,
+   "nice_name": "example.com, *.example.com",
+   "provider": "letsencrypt",
+   "domain_names": [
+    "example.com",
+    "*.example.com"
+   ],
+   "expires_on": "2026-12-17 16:19:35",
+   "meta": {
+    "dns_challenge": true
+   }
+  },
+  {
+   "id": 3,
+   "nice_name": "map.example.net",
+   "provider": "letsencrypt",
+   "domain_names": [
+    "map.example.net"
+   ],
+   "expires_on": "2026-12-17 19:19:22",
+   "meta": {
+    "dns_challenge": true
+   }
+  },
+  {
+   "id": 1,
+   "nice_name": "cloud.example.com",
+   "provider": "letsencrypt",
+   "domain_names": [
+    "cloud.example.com"
+   ],
+   "expires_on": "2026-12-18 07:19:36",
+   "meta": {
+    "dns_challenge": true
+   }
+  }
+ ]
+}

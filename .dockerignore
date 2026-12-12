@@ -1,0 +1,12 @@
+.git
+.gitignore
+server/.venv
+server/tests
+**/__pycache__
+**/*.pyc
+.pytest_cache
+dev
+docs
+deploy
+web/dev
+*.md

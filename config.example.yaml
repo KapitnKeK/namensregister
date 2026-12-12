@@ -1,0 +1,58 @@
+# Namensregister — Beispielkonfiguration. Kopieren nach config.yaml und anpassen.
+# Pfad: Umgebungsvariable DNSMASTER_CONFIG (Standard: ./config.yaml).
+# GEHEIMNISSE gehören NICHT in diese Datei, sondern in Umgebungsvariablen (siehe unten).
+
+titel: "Mein Netz"                 # Untertitel im Seitenstreifen (optional)
+zeitzone: "Europe/Berlin"          # Zeitzone, in der NPMplus Ablaufdaten liefert
+datenbank: /data/namensregister.sqlite
+schreiben: false                   # Startwert. Der Schreibschalter in den Einstellungen (Datenbank) hat danach Vorrang.
+sitzung_stunden: 12
+
+nutzer_erlaubt: ["admin"]          # Wer sich anmelden darf (Anspruch „preferred_username“ des Anmeldedienstes)
+geschuetzte_namen:                 # Nur mit Tippbestätigung änderbar, zum Beispiel diese App selbst
+  - dns.example.com
+geschuetzte_praefixe: []           # Erste Namensteile, die nur angezeigt werden, zum Beispiel [turn, send]
+
+# Wo liegt welches Secret? Nur ein Text für die Seite „Zugänge“, nie ein Wert.
+tresor:
+  cloudflare: "Passwortmanager: Cloudflare API-Token"
+  technitium: "Passwortmanager: Technitium-Token"
+  npm: "Passwortmanager: NPMplus App-Benutzer"
+
+# Anbieter je Rolle. Rollen: cloudflare (öffentlicher DNS), technitium (interner DNS), npm (Reverse-Proxy), keycloak (SSO, nur lesend).
+# Eine Rolle ohne Eintrag ist aus. „typ“ ist ein eingebauter Name oder "paket.modul:Klasse" für eigene Adapter (docs/ADAPTER.md).
+adapter:
+  cloudflare:
+    typ: cloudflare
+    zonen: [example.com, example.net]          # nur diese Zonen werden angefasst
+    oeffentliches_cname_ziel: example.com      # Ziel für neue öffentliche Namen (zeigt auf den Proxy)
+    proxy_cname_ziele: [example.com]           # CNAME-Ziele, die „über den Proxy“ bedeuten
+  technitium:
+    typ: technitium
+    proxy_ip: 192.0.2.10                       # interne Namen zeigen auf diese Proxy-Adresse
+    server:                                    # beliebig viele; Token und Fingerabdruck stehen in der Umgebung (TN_TOKEN_<ID>, TN_PIN_<ID>)
+      - {id: ns1, url: "https://192.0.2.53:53443"}
+      - {id: ns2, url: "https://192.0.2.54:53443"}
+  npm:
+    typ: npm
+    url: "https://192.0.2.10:81"
+  keycloak:                                    # optional, nur lesend: zeigt, welche Namen eine SSO-Anbindung haben
+    typ: keycloak
+
+# Anmeldung der App (OpenID Connect). Die Vorgaben passen zu Keycloak; für andere Anbieter auth_url/token_url/jwks_url setzen.
+oidc:
+  issuer_intern: "https://sso.example.com/realms/main"        # so erreicht der Server den Anmeldedienst
+  issuer_oeffentlich: "https://sso.example.com/realms/main"   # so erreicht dich der Browser
+  client_id: namensregister
+  basis_urls: ["https://dns.example.com"]                     # Adressen, unter denen die App erreichbar ist (Rücksprung)
+  # auth_url: ...  token_url: ...  jwks_url: ...
+
+pruefung:
+  dns_server: 192.0.2.53           # Resolver für die Prüfung „löst intern auf?“
+  intervall_min: 10
+  hintergrund: true
+
+# ---------------------------------------------------------------------------------------------
+# Umgebungsvariablen (Secrets), siehe .env.example:
+#   CF_TOKEN  CF_KONTO_ID (optional)  TN_TOKEN_NS1  TN_PIN_NS1  TN_TOKEN_NS2  TN_PIN_NS2
+#   NPM_NUTZER  NPM_PASSWORT  NPM_PIN  KC_SECRET  DNSMASTER_NOTFALL_TOKEN

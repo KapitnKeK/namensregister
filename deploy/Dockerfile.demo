@@ -1,0 +1,6 @@
+# Demo ohne echte Systeme: Oberfläche + simulierte Schnittstelle mit Beispieldaten (example.com). Nur zum Ausprobieren.
+FROM python:3.13-slim
+WORKDIR /app
+COPY web ./web
+EXPOSE 8780
+CMD ["python3", "/app/web/dev/mock_server.py", "--modus", "schreiben", "--port", "8780", "--bind", "0.0.0.0"]

@@ -1,0 +1,3 @@
+[{"client":"xwiki","aktiv":true,"hosts":["wiki.example.com","198.51.100.250"],"protokoll":"openid-connect"},
+ {"client":"nextcloud","aktiv":true,"hosts":["cloud.example.com"],"protokoll":"openid-connect"},
+ {"client":"dnsmaster","aktiv":true,"hosts":["dns.example.com"],"protokoll":"openid-connect"}]

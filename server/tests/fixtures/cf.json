@@ -1,0 +1,276 @@
+{
+ "example.com": [
+  {
+   "id": "c91d1527",
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "A",
+   "inhalt": "203.0.113.7",
+   "proxied": false,
+   "ttl": 300
+  },
+  {
+   "id": "8d920440",
+   "zone": "example.com",
+   "name": "turn.example.com",
+   "typ": "A",
+   "inhalt": "203.0.113.7",
+   "proxied": false,
+   "ttl": 60
+  },
+  {
+   "id": "62b4e690",
+   "zone": "example.com",
+   "name": "turn.example.com",
+   "typ": "AAAA",
+   "inhalt": "2001:db8::7",
+   "proxied": false,
+   "ttl": 60
+  },
+  {
+   "id": "dbd745a6",
+   "zone": "example.com",
+   "name": "chat.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "5289f032",
+   "zone": "example.com",
+   "name": "dns.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "982bb7ba",
+   "zone": "example.com",
+   "name": "home.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "5b1befd7",
+   "zone": "example.com",
+   "name": "sso.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "2e028e1f",
+   "zone": "example.com",
+   "name": "photos.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "12acf162",
+   "zone": "example.com",
+   "name": "app.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "9eed234d",
+   "zone": "example.com",
+   "name": "matrix.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "1292d9ca",
+   "zone": "example.com",
+   "name": "play.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "93916b5c",
+   "zone": "example.com",
+   "name": "cloud.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "8f2e917b",
+   "zone": "example.com",
+   "name": "panel.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "eec2121c",
+   "zone": "example.com",
+   "name": "planner.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "4af8c114",
+   "zone": "example.com",
+   "name": "games.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "37c2b66f",
+   "zone": "example.com",
+   "name": "rsend.example.com",
+   "typ": "CNAME",
+   "inhalt": "rsend-euw1.forge.rmta.net",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "cf9d3850",
+   "zone": "example.com",
+   "name": "send.example.com",
+   "typ": "CNAME",
+   "inhalt": "send.forge.rmta.net",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "94027b36",
+   "zone": "example.com",
+   "name": "terminal.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "59d42d90",
+   "zone": "example.com",
+   "name": "vault.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "669d3c2b",
+   "zone": "example.com",
+   "name": "wiki.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "f2b20586",
+   "zone": "example.com",
+   "name": "node2.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "f3f8d156",
+   "zone": "example.com",
+   "name": "node1.example.com",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 3600
+  },
+  {
+   "id": "83fa8fa4",
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx3.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "3e54af20",
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx2.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "1a73e62e",
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "MX",
+   "inhalt": "mx1.mail.example.net",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "5d38d81a",
+   "zone": "example.com",
+   "name": "example.com",
+   "typ": "TXT",
+   "inhalt": "\"v=…(gekürzt)\"",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "a266645c",
+   "zone": "example.com",
+   "name": "cf2024-1._domainkey.example.com",
+   "typ": "TXT",
+   "inhalt": "\"v=…(gekürzt)\"",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "1f6a4703",
+   "zone": "example.com",
+   "name": "resend._domainkey.example.com",
+   "typ": "TXT",
+   "inhalt": "\"v=…(gekürzt)\"",
+   "proxied": false,
+   "ttl": 3600
+  }
+ ],
+ "example.net": [
+  {
+   "id": "a12ca57a",
+   "zone": "example.net",
+   "name": "example.net",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  },
+  {
+   "id": "89d3da06",
+   "zone": "example.net",
+   "name": "map.example.net",
+   "typ": "CNAME",
+   "inhalt": "example.com",
+   "proxied": false,
+   "ttl": 1
+  }
+ ]
+}

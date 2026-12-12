@@ -1,0 +1,1046 @@
+{
+ "ns1": [
+  {
+   "name": "movies.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.162",
+   "ttl": 300,
+   "zone": "movies.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "chatold",
+   "typ": "A",
+   "inhalt": "198.51.100.156",
+   "ttl": 300,
+   "zone": "chatold",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "charger",
+   "typ": "A",
+   "inhalt": "198.51.100.107",
+   "ttl": 300,
+   "zone": "charger",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "panel.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "panel.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "games.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 3600,
+   "zone": "games.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "homehub.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.110",
+   "ttl": 300,
+   "zone": "homehub.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "agent",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "agent",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns1.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.103",
+   "ttl": 300,
+   "zone": "dns1.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gallery",
+   "typ": "A",
+   "inhalt": "198.51.100.210",
+   "ttl": 300,
+   "zone": "gallery",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "download",
+   "typ": "A",
+   "inhalt": "198.51.100.160",
+   "ttl": 300,
+   "zone": "download",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "homehub",
+   "typ": "A",
+   "inhalt": "198.51.100.110",
+   "ttl": 300,
+   "zone": "homehub",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vault.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "vault.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "media",
+   "typ": "A",
+   "inhalt": "198.51.100.165",
+   "ttl": 300,
+   "zone": "media",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gallery.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.210",
+   "ttl": 300,
+   "zone": "gallery.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-b.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.20",
+   "ttl": 300,
+   "zone": "node-b.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "chat.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "chat.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "messenger",
+   "typ": "A",
+   "inhalt": "198.51.100.105",
+   "ttl": 300,
+   "zone": "messenger",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "tools",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "tools",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "files",
+   "typ": "A",
+   "inhalt": "198.51.100.155",
+   "ttl": 300,
+   "zone": "files",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node1.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "node1.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-a",
+   "typ": "A",
+   "inhalt": "198.51.100.10",
+   "ttl": 300,
+   "zone": "node-a",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "portal",
+   "typ": "A",
+   "inhalt": "198.51.100.100",
+   "ttl": 300,
+   "zone": "portal",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "backup.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.106",
+   "ttl": 300,
+   "zone": "backup.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "matrix.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "matrix.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-b",
+   "typ": "A",
+   "inhalt": "198.51.100.20",
+   "ttl": 300,
+   "zone": "node-b",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "archive.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.101",
+   "ttl": 300,
+   "zone": "archive.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "watch.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.120",
+   "ttl": 300,
+   "zone": "watch.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "agent.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "agent.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "chatold.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.156",
+   "ttl": 300,
+   "zone": "chatold.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "model.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "model.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "monitor.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.120",
+   "ttl": 300,
+   "zone": "monitor.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "names",
+   "typ": "A",
+   "inhalt": "198.51.100.230",
+   "ttl": 300,
+   "zone": "names",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "box.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.150",
+   "ttl": 300,
+   "zone": "box.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "login.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.104",
+   "ttl": 300,
+   "zone": "login.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "tools.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "tools.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "media.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.165",
+   "ttl": 300,
+   "zone": "media.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "photos.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "photos.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "dns.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "series",
+   "typ": "A",
+   "inhalt": "198.51.100.163",
+   "ttl": 300,
+   "zone": "series",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-a.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.10",
+   "ttl": 300,
+   "zone": "node-a.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "charger.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.107",
+   "ttl": 300,
+   "zone": "charger.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "cloud.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "cloud.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "archive",
+   "typ": "A",
+   "inhalt": "198.51.100.101",
+   "ttl": 300,
+   "zone": "archive",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns1",
+   "typ": "A",
+   "inhalt": "198.51.100.103",
+   "ttl": 300,
+   "zone": "dns1",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vpn",
+   "typ": "A",
+   "inhalt": "198.51.100.108",
+   "ttl": 300,
+   "zone": "vpn",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node2.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "node2.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "sso",
+   "typ": "A",
+   "inhalt": "198.51.100.104",
+   "ttl": 300,
+   "zone": "sso",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "files.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.155",
+   "ttl": 300,
+   "zone": "files.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gpu",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "gpu",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gpu.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "gpu.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "backup",
+   "typ": "A",
+   "inhalt": "198.51.100.106",
+   "ttl": 300,
+   "zone": "backup",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "movies",
+   "typ": "A",
+   "inhalt": "198.51.100.162",
+   "ttl": 300,
+   "zone": "movies",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "model",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "model",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "download.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.160",
+   "ttl": 300,
+   "zone": "download.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "names.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.230",
+   "ttl": 300,
+   "zone": "names.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "box",
+   "typ": "A",
+   "inhalt": "198.51.100.150",
+   "ttl": 300,
+   "zone": "box",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "series.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.163",
+   "ttl": 300,
+   "zone": "series.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "budget.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "budget.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "messenger.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.105",
+   "ttl": 300,
+   "zone": "messenger.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "video.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "video.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "terminal.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 3600,
+   "zone": "terminal.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "sso.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "sso.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vpn.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.108",
+   "ttl": 300,
+   "zone": "vpn.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "portal.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.100",
+   "ttl": 300,
+   "zone": "portal.lan.example",
+   "zone_typ": "Primary"
+  }
+ ],
+ "ns2": [
+  {
+   "name": "chatold",
+   "typ": "A",
+   "inhalt": "198.51.100.156",
+   "ttl": 300,
+   "zone": "chatold",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "box",
+   "typ": "A",
+   "inhalt": "198.51.100.150",
+   "ttl": 300,
+   "zone": "box",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "download",
+   "typ": "A",
+   "inhalt": "198.51.100.160",
+   "ttl": 300,
+   "zone": "download",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "charger.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.107",
+   "ttl": 300,
+   "zone": "charger.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "photos.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "photos.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gallery.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.210",
+   "ttl": 300,
+   "zone": "gallery.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "backup.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.106",
+   "ttl": 300,
+   "zone": "backup.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "tools",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "tools",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vault.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "vault.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "dns.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "media.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.165",
+   "ttl": 300,
+   "zone": "media.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "movies",
+   "typ": "A",
+   "inhalt": "198.51.100.162",
+   "ttl": 300,
+   "zone": "movies",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "box.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.150",
+   "ttl": 300,
+   "zone": "box.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "portal.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.100",
+   "ttl": 300,
+   "zone": "portal.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "files.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.155",
+   "ttl": 300,
+   "zone": "files.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "chatold.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.156",
+   "ttl": 300,
+   "zone": "chatold.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vpn",
+   "typ": "A",
+   "inhalt": "198.51.100.108",
+   "ttl": 300,
+   "zone": "vpn",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "vpn.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.108",
+   "ttl": 300,
+   "zone": "vpn.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "sso.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "sso.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "panel.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "panel.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "charger",
+   "typ": "A",
+   "inhalt": "198.51.100.107",
+   "ttl": 300,
+   "zone": "charger",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "tools.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "tools.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "terminal.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 3600,
+   "zone": "terminal.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "backup",
+   "typ": "A",
+   "inhalt": "198.51.100.106",
+   "ttl": 300,
+   "zone": "backup",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "series",
+   "typ": "A",
+   "inhalt": "198.51.100.163",
+   "ttl": 300,
+   "zone": "series",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns1.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.103",
+   "ttl": 300,
+   "zone": "dns1.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "games.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 3600,
+   "zone": "games.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "chat.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "chat.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "monitor.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.120",
+   "ttl": 300,
+   "zone": "monitor.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "sso",
+   "typ": "A",
+   "inhalt": "198.51.100.104",
+   "ttl": 300,
+   "zone": "sso",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "model.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "model.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "video.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "video.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "budget.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "budget.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-a",
+   "typ": "A",
+   "inhalt": "198.51.100.10",
+   "ttl": 300,
+   "zone": "node-a",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "media",
+   "typ": "A",
+   "inhalt": "198.51.100.165",
+   "ttl": 300,
+   "zone": "media",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "watch.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.120",
+   "ttl": 300,
+   "zone": "watch.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "agent",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "agent",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "archive.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.101",
+   "ttl": 300,
+   "zone": "archive.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "homehub",
+   "typ": "A",
+   "inhalt": "198.51.100.110",
+   "ttl": 300,
+   "zone": "homehub",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "cloud.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "cloud.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gpu",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "gpu",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "download.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.160",
+   "ttl": 300,
+   "zone": "download.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "files",
+   "typ": "A",
+   "inhalt": "198.51.100.155",
+   "ttl": 300,
+   "zone": "files",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "archive",
+   "typ": "A",
+   "inhalt": "198.51.100.101",
+   "ttl": 300,
+   "zone": "archive",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "names",
+   "typ": "A",
+   "inhalt": "198.51.100.230",
+   "ttl": 300,
+   "zone": "names",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "dns1",
+   "typ": "A",
+   "inhalt": "198.51.100.103",
+   "ttl": 300,
+   "zone": "dns1",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "model",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "model",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "messenger.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.105",
+   "ttl": 300,
+   "zone": "messenger.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "movies.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.162",
+   "ttl": 300,
+   "zone": "movies.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "series.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.163",
+   "ttl": 300,
+   "zone": "series.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "agent.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.102",
+   "ttl": 300,
+   "zone": "agent.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "homehub.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.110",
+   "ttl": 300,
+   "zone": "homehub.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "matrix.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "matrix.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gpu.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.220",
+   "ttl": 300,
+   "zone": "gpu.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "portal",
+   "typ": "A",
+   "inhalt": "198.51.100.100",
+   "ttl": 300,
+   "zone": "portal",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node1.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "node1.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "names.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.230",
+   "ttl": 300,
+   "zone": "names.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-a.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.10",
+   "ttl": 300,
+   "zone": "node-a.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "gallery",
+   "typ": "A",
+   "inhalt": "198.51.100.210",
+   "ttl": 300,
+   "zone": "gallery",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "messenger",
+   "typ": "A",
+   "inhalt": "198.51.100.105",
+   "ttl": 300,
+   "zone": "messenger",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node2.example.com",
+   "typ": "A",
+   "inhalt": "198.51.100.215",
+   "ttl": 300,
+   "zone": "node2.example.com",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-b.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.20",
+   "ttl": 300,
+   "zone": "node-b.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "login.lan.example",
+   "typ": "A",
+   "inhalt": "198.51.100.104",
+   "ttl": 300,
+   "zone": "login.lan.example",
+   "zone_typ": "Primary"
+  },
+  {
+   "name": "node-b",
+   "typ": "A",
+   "inhalt": "198.51.100.20",
+   "ttl": 300,
+   "zone": "node-b",
+   "zone_typ": "Primary"
+  }
+ ]
+}

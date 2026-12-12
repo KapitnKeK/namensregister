@@ -1,0 +1,80 @@
+import datetime as dt
+
+from conftest import cfg, lade
+from dnsmaster import modell
+
+JETZT = dt.datetime(2026, 12, 12, 12, 0, tzinfo=dt.timezone.utc)
+
+
+def bauen(pruef=None, verw=None):
+    return {e["name"]: e for e in modell.zusammenfuehren(lade("cf.json"), lade("tn.json"), lade("npm.json"), lade("kc.json"),
+                                                         pruef or {}, verw or {}, cfg(), JETZT)}
+
+
+def test_anzahl_und_arten():
+    e = bauen()
+    assert e["wiki.example.com"]["art"] == "oeffentlich"
+    assert e["sso.example.com"]["art"] == "beides"
+    assert e["budget.example.com"]["art"] == "intern"          # NPM „Lan Only“, kein öffentlicher Eintrag
+    assert e["monitor.example.com"]["art"] == "nur-dns"
+
+
+def test_intern_fehlt_wird_unvollstaendig():
+    e = bauen()
+    for n in ("wiki.example.com", "app.example.com", "api.example.com", "home.example.com"):
+        assert e[n]["status"] == "unvollstaendig", n
+        assert any("Intern nicht aufgelöst" in h for h in e[n]["hinweise"])
+
+
+def test_ohne_proxy_host_ist_veraltet():
+    e = bauen()
+    for n in ("matrix.example.com", "play.example.com"):
+        assert e[n]["status"] == "veraltet", n
+
+
+def test_mail_und_dienste_sind_geschuetzt():
+    e = bauen()
+    for n in ("turn.example.com", "send.example.com", "rsend.example.com", "cf2024-1._domainkey.example.com"):
+        assert e[n]["art"] == "geschuetzt" and e[n]["status"] == "geschuetzt", n
+    assert any("Mail-Einträge" in h for h in e["example.com"]["hinweise"])
+
+
+def test_tote_ziele_werden_veraltet():
+    e = bauen({"games.example.com": {"http": None, "ms": None, "tls_tage": None, "zeit": "x"}})
+    assert e["games.example.com"]["status"] == "veraltet"
+    assert e["games.example.com"]["erreichbar"]["http"] is None
+
+
+def test_sso_und_zertifikat():
+    e = bauen()
+    assert e["wiki.example.com"]["sso"] == {"keycloak_client": "xwiki", "aktiv": True}
+    z = e["wiki.example.com"]["zertifikat"]
+    assert z["id"] == 2 and z["tage"] == 5
+    assert any("Zertifikat läuft in 5 Tagen ab" in h for h in e["wiki.example.com"]["hinweise"])
+
+
+def test_server_abweichung():
+    tn = lade("tn.json")
+    for r in tn["ns2"]:
+        if r["name"] == "sso.example.com":
+            r["inhalt"] = "10.0.0.9"
+    e = {x["name"]: x for x in modell.zusammenfuehren(lade("cf.json"), tn, lade("npm.json"), None, {}, {}, cfg(), JETZT)}
+    assert e["sso.example.com"]["status"] == "abweichend"
+
+
+def test_angelegt_von_app_markierung():
+    assert bauen(verw={"wiki.example.com": True})["wiki.example.com"]["angelegt_von_app"] is True
+    e = bauen()["wiki.example.com"]
+    assert e["angelegt_von_app"] is False and e["verwaltet"] is True
+
+
+def test_ausgefallenes_system_bricht_nichts():
+    e = modell.zusammenfuehren(None, lade("tn.json"), lade("npm.json"), None, {}, {}, cfg(), JETZT)
+    assert len(e) > 20
+
+
+def test_proxy_502_heisst_ziel_tot():
+    e = bauen({"games.example.com": {"http": 502, "ms": 3000, "tls_tage": 5, "zeit": "x"}})
+    assert e["games.example.com"]["status"] == "veraltet"
+    ok = bauen({"games.example.com": {"http": 401, "ms": 10, "tls_tage": 5, "zeit": "x"}})
+    assert ok["games.example.com"]["status"] == "ok"            # 401/403 heißt: erreichbar, nur geschützt

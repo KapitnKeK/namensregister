@@ -1,0 +1,5 @@
+# Demo ohne echte Systeme:  docker compose -f docker-compose.demo.yml up --build   →  http://localhost:8780
+services:
+  demo:
+    build: {context: ., dockerfile: deploy/Dockerfile.demo}
+    ports: ["${PORT:-8780}:8780"]
