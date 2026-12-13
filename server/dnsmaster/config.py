@@ -74,7 +74,8 @@ class Config:
         self.cname_oeffentlich = env("DNSMASTER_CNAME_ZIEL", cf.get("oeffentliches_cname_ziel", ""))
         self.proxy_cname_ziele = set(_liste(cf.get("proxy_cname_ziele", [])) or ([self.cname_oeffentlich] if self.cname_oeffentlich else []))
 
-        # interner DNS (Technitium): beliebig viele Server, je Kennung Adresse, Token (Umgebung) und Zertifikat-Fingerabdruck
+        # interner DNS (Technitium) im Zonenmodell: ein Primärserver (dort steht die Wahrheit, nur dort wird geschrieben) und beliebig
+        # viele Sekundärserver (Zonenübertragung, nur lesen/vergleichen). Je Kennung Adresse, Token (Umgebung) und Zertifikat-Fingerabdruck.
         tn = adapter.get("technitium") or {}
         self.tn = {}
         for srv in tn.get("server", []) or []:
@@ -82,6 +83,18 @@ class Config:
             suffix = _envname(kennung)
             self.tn[kennung] = {"url": env(f"TN_URL_{suffix}", srv.get("url", "")), "token": env(f"TN_TOKEN_{suffix}"),
                                 "pin": env(f"TN_PIN_{suffix}").lower().replace(":", "")}
+        ids = list(self.tn)
+        self.tn_primaer = str(env("TN_PRIMAER", tn.get("primaer", ids[0] if ids else "")))
+        if ids and self.tn_primaer not in self.tn:
+            raise ValueError(f"adapter.technitium.primaer „{self.tn_primaer}“ steht nicht unter server")
+        self.tn_sekundaer = [i for i in ids if i != self.tn_primaer]
+        # Wartezeit (Sekunden), die Sekundärserver nach einer Änderung für die Zonenübertragung bekommen, und Prüfabstand
+        self.tn_warten = float(env("TN_WARTEN", str(tn.get("warten_s", 20))))
+        self.tn_schritt = float(env("TN_SCHRITT", str(tn.get("pruefabstand_s", 2))))
+        # Zonen, die der Dienst anfasst (leer = alle nicht-internen Zonen des Primärservers). Ihre Hauptnamen (Apex) sind geschützt.
+        self.tn_zonen = [z.lower() for z in _liste(env("TN_ZONEN", ",".join(_liste(tn.get("zonen", [])))))]
+        # Zonen, deren Namen es nur im Heimnetz gibt (Art „intern“ auch ohne Proxy-Host)
+        self.tn_interne_zonen = [z.lower() for z in _liste(tn.get("interne_zonen", []))]
         self.tn_ziel_ip = env("TN_PROXY_IP", tn.get("proxy_ip", ""))      # interne Namen zeigen auf diese Proxy-Adresse
 
         # Reverse-Proxy (NPMplus)

@@ -190,3 +190,11 @@ def test_zurueckspielen_verlangt_namen(con):
         s.anwenden(v["vorschau_id"], None, "t")
     assert e.value.kuerzel == "bestaetigung"
     assert s.anwenden(v["vorschau_id"], "dmtest-d.example.com", "t")["ergebnis"] == "ok"
+
+
+def test_hauptnamen_der_technitium_zonen_sind_geschuetzt(con):
+    s, ad = aufbau(con)
+    s.cfg.tn_zonen = ["lan.example.com"]
+    ad["npm"].daten["lan.example.com"] = {"x": 1}
+    v = s.vorschau([{"system": "npm", "op": "aendern", "name": "lan.example.com", "daten": {"x": 2}}], "t")
+    assert v["geschuetzt"] and v["schritte"][0]["warnung"].startswith("Geschützt")

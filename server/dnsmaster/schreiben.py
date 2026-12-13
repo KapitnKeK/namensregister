@@ -50,7 +50,7 @@ class Schreiber:
             return "Das ist der DNS-Master selbst"
         if n.startswith("_acme-challenge"):
             return "Zertifikats-Challenge"
-        if n in set(self.cfg.cf_zonen):
+        if n in set(self.cfg.cf_zonen) | set(getattr(self.cfg, "tn_zonen", ()) or ()):
             return "Hauptname einer Zone (Apex)"
         return None
 

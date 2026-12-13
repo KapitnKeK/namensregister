@@ -78,3 +78,59 @@ def test_proxy_502_heisst_ziel_tot():
     assert e["games.example.com"]["status"] == "veraltet"
     ok = bauen({"games.example.com": {"http": 401, "ms": 10, "tls_tage": 5, "zeit": "x"}})
     assert ok["games.example.com"]["status"] == "ok"            # 401/403 heißt: erreichbar, nur geschützt
+
+
+# ---- Zonenmodell: Primärserver ist die Wahrheit, Sekundärserver folgen per Zonenübertragung
+def modell_mit(aendere, **cfg_extra):
+    tn = lade("tn.json")
+    aendere(tn)
+    return {x["name"]: x for x in modell.zusammenfuehren(lade("cf.json"), tn, lade("npm.json"), None, {}, {}, cfg(**cfg_extra), JETZT)}
+
+
+def test_namen_interner_zonen_sind_intern_und_haben_ihre_zone():
+    e = modell_mit(lambda tn: None, tn_interne_zonen=["lan.example.com"])
+    namen = [n for n in e if n.endswith(".lan.example.com")]
+    assert namen
+    for n in namen:
+        assert e[n]["art"] == "intern" and e[n]["zone"] == "lan.example.com", n
+    assert e["sso.example.com"]["zone"] == "example.com"
+
+
+def test_uebertragung_laeuft_ist_kein_abweichend():
+    def hinken(tn):                                          # ns2 hat den Namen noch nicht, Serie ns2 < ns1
+        tn["ns2"] = [r for r in tn["ns2"] if r["name"] != "sso.example.com"]
+        for srv in tn:
+            for r in tn[srv]:
+                if r["zone"] == "example.com":
+                    r["serien"] = {"ns1": 31, "ns2": 30}
+    e = modell_mit(hinken)["sso.example.com"]
+    assert e["status"] != "abweichend" and e["quellen"]["technitium"]["uebertragung_laeuft"] is True
+    assert any("Zonenübertragung läuft" in h for h in e["hinweise"])
+    assert e["quellen"]["technitium"]["serien"] == {"ns1": 31, "ns2": 30}
+
+
+def test_fehlt_auf_dem_sekundaer_bei_gleicher_serie_ist_abweichend():
+    e = modell_mit(lambda tn: tn.__setitem__("ns2", [r for r in tn["ns2"] if r["name"] != "sso.example.com"]))["sso.example.com"]
+    assert e["status"] == "abweichend" and any("Übertragung prüfen" in h for h in e["hinweise"])
+
+
+def test_anderer_wert_auf_dem_sekundaer_gleiche_serie_abweichend_aber_bei_nachlauf_nicht():
+    def andere(tn):
+        for r in tn["ns2"]:
+            if r["name"] == "sso.example.com":
+                r["inhalt"] = "10.0.0.9"
+    assert modell_mit(andere)["sso.example.com"]["status"] == "abweichend"
+
+    def andere_mit_nachlauf(tn):
+        andere(tn)
+        for srv in tn:
+            for r in tn[srv]:
+                if r["zone"] == "example.com":
+                    r["serien"] = {"ns1": 31, "ns2": 30}
+    e = modell_mit(andere_mit_nachlauf)["sso.example.com"]
+    assert e["status"] != "abweichend" and any("alten Wert" in h for h in e["hinweise"])
+
+
+def test_nur_auf_dem_sekundaer_ist_abweichend():
+    e = modell_mit(lambda tn: tn.__setitem__("ns1", [r for r in tn["ns1"] if r["name"] != "sso.example.com"]))["sso.example.com"]
+    assert e["status"] == "abweichend" and any("die Wahrheit" in h for h in e["hinweise"])

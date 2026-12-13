@@ -184,8 +184,12 @@ def create_app(cfg=None, con=None, adapter=None):
             for r in rs:
                 je.setdefault((r["zone"], r["zone_typ"]), 0)
                 je[(r["zone"], r["zone_typ"])] += 1
+            prim = getattr(cfg, "tn_primaer", "") or next(iter(cfg.tn), "")
             for (zn, typ), n in sorted(je.items()):
-                out.append({"system": "technitium", "server": srv, "name": zn, "typ": typ, "eintraege": n, "status": "ok"})
+                ser = next((r.get("serien") or {} for r in rs if r["zone"] == zn), {})
+                lag = ser.get(prim) is not None and ser.get(srv) is not None and srv != prim and ser[srv] < ser[prim]
+                out.append({"system": "technitium", "server": srv, "name": zn, "typ": typ, "eintraege": n, "serie": ser.get(srv),
+                            "status": "uebertragung" if lag else "ok"})
         return out
 
     @app.get("/api/zertifikate")
