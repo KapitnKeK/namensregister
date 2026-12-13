@@ -34,7 +34,8 @@ def zuruecksetzen():
     DB.clear()
     DB["cf"] = copy.deepcopy(FIX["cf"])
     DB["tn"] = {n: ip for n, ip in FIX["tn"].items()}
-    DB["tn81_fehlt"] = {"video.example.com"}            # Vorführfall: ns2 weicht ab
+    DB["tn81_fehlt"] = {"video.example.com"}            # Vorführfall: ns2 hinkt (Zonenübertragung läuft noch, Serie ns2 < ns1)
+    DB["tn81_weicht"] = {"watch.lan.example.com"}       # Vorführfall: ns2 hat den Eintrag bei gleicher Serie nicht (echte Abweichung)
     DB["npm"] = {h["name"]: copy.deepcopy(h) for h in FIX["npm"]}
     DB["certs"] = {c["id"]: {"id": c["id"], "domains": c["domains"], "ende": JETZT() + timedelta(days=c["tage"]), "versuch": JETZT() - timedelta(hours=2)} for c in FIX["certs"]}
     DB["verwaltet"] = {"wiki.example.com"}
@@ -53,7 +54,7 @@ def zuruecksetzen():
 
 # ---------- Modell ----------
 def name_zone(n):
-    for z in ("example.com", "example.net", "lan.example"):
+    for z in ("lan.example.com", "example.com", "example.net"):
         if n == z or n.endswith("." + z): return z
     return n.split(".", 1)[-1]
 
@@ -84,8 +85,11 @@ def eintrag(name):
     npm = DB["npm"].get(name)
     mail = name in MAIL_NAMEN or any(r["typ"] in ("MX", "TXT") for r in cfr) or name in GESCHUETZT_ZUSATZ
     q_cf = {"vorhanden": bool(cfa), "typ": cfa["typ"] if cfa else None, "inhalt": cfa["inhalt"] if cfa else None, "proxied": bool(cfa and cfa["proxied"]), "id": ("cf-" + hashlib.sha1(name.encode()).hexdigest()[:8]) if cfa else None}
-    srv = {"ns1": tn_ip is not None, "ns2": tn_ip is not None and name not in DB["tn81_fehlt"]}
-    q_tn = {"vorhanden": tn_ip is not None, "ip": tn_ip, "server": srv}
+    fehlt81 = name in DB["tn81_fehlt"] or name in DB.get("tn81_weicht", set())
+    srv = {"ns1": tn_ip is not None, "ns2": tn_ip is not None and not fehlt81}
+    lag = tn_ip is not None and name in DB["tn81_fehlt"]                       # Demo: ns2 hinkt (Serie ns2 < ns1)
+    q_tn = {"vorhanden": tn_ip is not None, "ip": tn_ip, "server": srv, "primaer": "ns1",
+            "serien": {"ns1": 90 if lag else 89, "ns2": 89}, "uebertragung_laeuft": lag}
     zugriff = None
     if npm:
         zugriff = "nur-lan" if (npm["listen"] and npm["typ"] == "custom") else "offen"
@@ -104,7 +108,8 @@ def eintrag(name):
         if npm and not q_tn["vorhanden"]: status = "unvollstaendig"; hinweise.append("Intern nicht aufgelöst: In Technitium fehlt der Eintrag.")
         if npm and not q_cf["vorhanden"] and zugriff == "offen" and art != "intern" and name.endswith("example.com") and not q_tn["vorhanden"]: pass
         if npm and q_tn["vorhanden"] and not q_cf["vorhanden"] and zugriff == "offen": status = "unvollstaendig"; hinweise.append("Kein öffentlicher Eintrag in Cloudflare, der Proxy-Host ist aber offen.")
-        if q_tn["vorhanden"] and (not srv["ns1"] or not srv["ns2"]): status = "abweichend"; hinweise.append("Technitium: Der Eintrag steht nicht auf beiden Servern.")
+        if q_tn["vorhanden"] and lag: hinweise.append("Zonenübertragung läuft: ns2 hat den Eintrag noch nicht (Serie ns2 = 89, ns1 = 90).")
+        elif q_tn["vorhanden"] and (not srv["ns1"] or not srv["ns2"]): status = "abweichend"; hinweise.append("Nur auf ns1 vorhanden, die Sekundärserver sind aber auf dem Stand (Übertragung prüfen).")
         if not npm and (q_cf["vorhanden"] or q_tn["vorhanden"]) and name.endswith("example.com") and tn_ip and tn_ip.endswith(".215"): status = "veraltet"; hinweise.append("Kein Proxy-Host in NPMplus, der Name zeigt ins Leere.")
         if name == "games.example.com": status = "veraltet"; ziel_ok = False; hinweise = ["Das Ziel antwortet nicht: Die Windows-VM ist aus."]
         if name == "monitor.example.com": status = "abweichend"; hinweise = ["Das SSO kennt https://monitor.example.com, es gibt aber keinen Proxy-Host."]
@@ -321,7 +326,13 @@ class Handler(BaseHTTPRequestHandler):
             if t == ["zonen"]:
                 zs = {}
                 for r in DB["cf"]: zs[("cloudflare", r["zone"])] = zs.get(("cloudflare", r["zone"]), 0) + 1
-                return self.senden(200, [{"system": s, "name": n, "typ": "Primary", "eintraege": c, "status": "ok"} for (s, n), c in zs.items()])
+                out = [{"system": s, "name": n, "typ": "Primary", "eintraege": c, "status": "ok"} for (s, n), c in zs.items()]
+                tz = {}
+                for n in DB["tn"]: tz[name_zone(n)] = tz.get(name_zone(n), 0) + 1
+                for zn, c in sorted(tz.items()):
+                    out.append({"system": "technitium", "server": "ns1", "name": zn, "typ": "Primary", "eintraege": c, "serie": 90 if zn == "example.com" else 89, "status": "ok"})
+                    out.append({"system": "technitium", "server": "ns2", "name": zn, "typ": "Secondary", "eintraege": c, "serie": 89, "status": "uebertragung" if zn == "example.com" else "ok"})
+                return self.senden(200, out)
             if t == ["zertifikate"] and m == "GET": return self.senden(200, zertifikate())
             if len(t) == 3 and t[0] == "zertifikate" and t[2] == "erneuern":
                 c = DB["certs"][int(t[1])]; c["ende"] = JETZT() + timedelta(days=90); c["versuch"] = JETZT(); return self.senden(200, {"ok": True})

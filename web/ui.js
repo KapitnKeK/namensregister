@@ -100,7 +100,7 @@ export function marke(klasse, kurz, zustand, text, titel) {
   const lesbar = { ok: 'vorhanden', fehlt: 'fehlt', abw: 'weicht ab', nr: 'nicht erreichbar', warn: 'bald fällig', na: 'nicht nötig' }[zustand];
   if (zustand === 'na') return h('span', { class: `mk m-${klasse} na`, title: titel || `${kurz}: nicht nötig` }, h('span', { class: 'l' }, kurz), h('span', { class: 'strich', 'aria-hidden': 'true' }, '–'), h('span', { class: 'nur-leser' }, `${kurz} nicht nötig`));
   return h('span', { class: `mk m-${klasse} ${zustand}`, title: titel || `${kurz}: ${lesbar}` },
-    h('span', { class: 'l' }, kurz), ico(icon, 'k'), text ? h('span', { class: 't' }, text) : null, h('span', { class: 'nur-leser' }, `${kurz} ${lesbar}`));
+    h('span', { class: 'l' }, kurz), ico(icon, 'k'), text ? h('span', { class: 't' }, text) : null, h('span', { class: 'nur-leser' }, titel || `${kurz} ${lesbar}`));
 }
 
 /* Ablaufband: 90 Tage Skala, Rest als Balken, Ende mit Datum */

@@ -86,14 +86,16 @@ function marken(ctx, e) {
   const q = e.quellen, warn = ctx.S.einst?.zertifikat_warnung_tage ?? 14;
   const cf = adapterAus(ctx, 'cloudflare') ? 'nr' : q.cloudflare.vorhanden ? 'ok' : 'fehlt';
   const s = q.technitium.server || {};
-  const d = adapterAus(ctx, 'technitium') ? 'nr' : !q.technitium.vorhanden ? 'fehlt' : Object.values(s).some((v) => v === false) ? 'abw' : 'ok';
+  const lag = !!q.technitium.uebertragung_laeuft;
+  const prim = q.technitium.primaer;
+  const d = adapterAus(ctx, 'technitium') ? 'nr' : !q.technitium.vorhanden ? 'fehlt' : Object.values(s).some((v) => v === false) ? (lag && s[prim] ? 'warn' : 'abw') : 'ok';
   const n = adapterAus(ctx, 'npm') ? 'nr' : !q.npm.vorhanden ? 'fehlt' : q.npm.aktiv === false ? 'abw' : 'ok';
   const z = e.zertifikat;
   const tz = z ? (z.tage <= 5 ? 'abw' : z.tage <= warn ? 'warn' : 'ok') : 'fehlt';
   const erwartet = { 'nur-dns': { cf: 0, npm: 0, tls: 0 }, geschuetzt: { dns: 0, npm: 0, tls: 0 } }[e.art] || {};
   const na = (k, z) => (erwartet[k] === 0 && z === 'fehlt' ? 'na' : z);
   return [marke('cf', 'CF', na('cf', cf), null, `Cloudflare: ${{ ok: 'vorhanden', fehlt: 'fehlt', nr: 'nicht erreichbar' }[cf]}`),
-    marke('dns', 'DNS', na('dns', d), null, `Technitium: ${{ ok: 'beide Server', fehlt: 'fehlt', abw: 'nur ein Server', nr: 'nicht erreichbar' }[d]}`),
+    marke('dns', 'DNS', na('dns', d), null, `Technitium: ${{ ok: 'alle Server', fehlt: 'fehlt', abw: 'weicht ab (der Primärserver ist die Wahrheit)', warn: 'Zonenübertragung läuft', nr: 'nicht erreichbar' }[d]}`),
     marke('npm', 'NPM', na('npm', n), null, `NPMplus: ${{ ok: 'vorhanden', fehlt: 'kein Proxy-Host', abw: 'Host ist aus', nr: 'nicht erreichbar' }[n]}`),
     marke('tls', 'TLS', na('tls', tz), z ? `${z.tage} T` : null, z ? `Zertifikat gültig bis ${datum(z.gueltig_bis)}` : 'Kein Zertifikat')];
 }
@@ -208,9 +210,13 @@ export async function detail(ctx, el, name, q) {
     cf.vorhanden ? dl([['Typ', cf.typ], ['Inhalt', cf.inhalt], ['Proxy', cf.proxied ? 'ja' : 'nein, nur DNS']]) : h('p', { class: 'leer' }, 'Kein öffentlicher Eintrag.')));
   /* Technitium */
   const tn = e.quellen.technitium, srv = tn.server || {};
-  const srvMarke = (s) => marke('dns', s, srv[s] ? 'ok' : 'fehlt', null, `Server ${s}: ${srv[s] ? 'vorhanden' : 'fehlt'}`);
-  anh(el, h('section', { class: 'abschnitt' }, abschnittKopf('rack', 'Intern · DNS-Server', abschnittMenue('technitium')),
-    tn.vorhanden ? dl([['Adresse', tn.ip || tn.inhalt], ['Server', h('span', { style: 'display:inline-flex;gap:16px' }, ...Object.keys(srv).map(srvMarke))]]) : h('p', { class: 'leer' }, 'Kein interner Eintrag. Im Heimnetz wird der Name nicht aufgelöst.')));
+  const lag = !!tn.uebertragung_laeuft, ser = tn.serien || {}, prim = tn.primaer;
+  const srvMarke = (s) => marke('dns', s, srv[s] ? 'ok' : (lag && s !== prim ? 'warn' : 'fehlt'), null,
+    `Server ${s} (${s === prim ? 'Primär' : 'Sekundär'}): ${srv[s] ? 'vorhanden' : lag && s !== prim ? 'Zonenübertragung läuft noch' : 'fehlt'}`);
+  const serienText = Object.keys(srv).map((s) => `${s} = ${ser[s] ?? '–'}`).join(' · ');
+  anh(el, h('section', { class: 'abschnitt' }, abschnittKopf('rack', 'Intern · DNS-Server (Primär schreibt, Sekundär folgt)', abschnittMenue('technitium')),
+    tn.vorhanden ? dl([['Adresse', tn.ip || tn.inhalt], ['Server', h('span', { style: 'display:inline-flex;gap:16px' }, ...Object.keys(srv).map(srvMarke))],
+      ...(Object.keys(ser).length ? [['Zonenserie', serienText + (lag ? ' · Übertragung läuft' : '')]] : [])]) : h('p', { class: 'leer' }, 'Kein interner Eintrag. Im Heimnetz wird der Name nicht aufgelöst.')));
   /* NPM */
   const nm = e.quellen.npm, z = e.ziel;
   anh(el, h('section', { class: 'abschnitt' }, abschnittKopf('weiche', 'Weiterleitung · NPMplus', abschnittMenue('npm')),
@@ -272,7 +278,7 @@ function systemFormular(system, s, e, zerts) {
       haken('proxied', s.proxied, 'Über den Cloudflare-Proxy', 'Aus lassen, wenn NPMplus selbst antworten soll.'));
   } else if (system === 'technitium') {
     felder.push(feld('typ', 'Typ', auswahl('typ', s.typ || 'A', ['A', 'AAAA', 'CNAME'].map((t) => [t, t]))),
-      feld('wert', 'Adresse oder Ziel', text('wert', s.ip || s.inhalt || '', { pflicht: true }), 'Wird auf allen konfigurierten DNS-Servern geschrieben und danach verglichen.'));
+      feld('wert', 'Adresse oder Ziel', text('wert', s.ip || s.inhalt || '', { pflicht: true }), 'Wird auf dem Primärserver geschrieben, die Sekundärserver übernehmen per Zonenübertragung. Zonen werden nie angelegt.'));
   } else {
     const z = e.ziel || {};
     felder.push(feld('schema', 'Schema', auswahl('schema', z.schema || 'http', [['http', 'http'], ['https', 'https']])),

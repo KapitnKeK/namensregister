@@ -89,6 +89,10 @@ test("sitzung-abgelaufen-zettel-und-entwurf", zustand=W, hash="#/neu-eintrag", s
      danach=["window.__href = q('#sitzung a').href; klick(q('#sitzung a')); await w(1500)"], pruefe2="q('input[type=text]') && q('input[type=text]').value === 'entwurf.example.com' && !q('#sitzung')")
 test("pruefung-hoechstens-alle-30-sekunden", zustand=W, hash="#/", schritte=["await w(300)", "window.__n = 0; const f = window.fetch; window.fetch = (...a) => { if (String(a[0]).endsWith('/api/ich')) window.__n++; return f(...a); }", "for (let i = 0; i < 6; i++) { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); await w(60); }"], pruefe="window.__n <= 1")
 test("adapter-aus-punkt-rot", zustand=W + "&adapter_aus=cloudflare", hash="#/", schritte=["await w(400)"], pruefe="!!q('#kopf .adapter .a.aus')")
+test("zonenmodell-uebertragung-laeuft-zeigt-serien", zustand=W, hash="#/n/video.example.com", schritte=["await w(700)"],
+     pruefe="T().includes('zonenserie') && T().includes('ns1 = 90') && T().includes('ns2 = 89') && T().includes('übertragung läuft') && T().includes('primär') && T().includes('sekundär')")
+test("zonenmodell-echte-abweichung-bei-gleicher-serie", zustand=W, hash="#/n/watch.lan.example.com", schritte=["await w(700)"],
+     pruefe="T().includes('übertragung prüfen') && !T().includes('übertragung läuft')")
 
 
 async def lauf(filter_):
