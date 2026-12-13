@@ -22,6 +22,7 @@ for sch, tag in (("light", "hell"), ("dark", "dunkel")):
     add(datei=f"handy-einstellungen-{tag}", zustand=M, hash="#/einstellungen", voll=True, warte=1300, **h)
     d = dict(w=1280, h=800, dpr=1, schema=sch)
     add(datei=f"desktop-register-detail-{tag}", zustand=M, hash="#/n/wiki.example.com", warte=1500, **d)
+    add(datei=f"desktop-zonenserie-{tag}", zustand=M, hash="#/n/video.example.com", warte=1500, **d)
     add(datei=f"desktop-bogen-{tag}", zustand=W, hash="#/n/wiki.example.com/technitium", aktion=SUBMIT, warte=1500, pause=1000, **d)
     add(datei=f"desktop-zertifikate-{tag}", zustand=M, hash="#/zertifikate", warte=1300, **d)
     add(datei=f"desktop-zugaenge-{tag}", zustand=M, hash="#/zugaenge", warte=1300, **d)

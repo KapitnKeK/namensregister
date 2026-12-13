@@ -3,13 +3,14 @@
 **One screen for everything that makes a hostname work:** public DNS, internal DNS, reverse-proxy hosts, TLS certificates, access rules, health checks and an inventory of your API credentials. Look, search, preview every change, apply it, roll it back.
 
 > A self-hosted web app in the style of an old register book (paper, ink, ruled lines, stamps). Mobile first, light and dark.
-> Status: **0.1.0**, used daily by its author at home. The UI and the API field names are in **German**; code comments too. See [Language](#language--sprache).
+> Status: **0.2.0**, used daily by its author at home. The UI and the API field names are in **German**; code comments too. See [Language](#language--sprache).
 
 ![Register on a phone](docs/screens/handy-register-hell.png)
 
 ## What it does
 
 - **Register** of all names, merged from your systems: *public* (Cloudflare), *internal* (Technitium), *proxy host* (NPMplus), certificate, SSO client, reachability. Filters for kind and status; per name the four seals **CF · DNS · NPM · TLS** show where an entry exists.
+- **Internal DNS in the zone model:** one primary Technitium server is the source of truth and the only one written; any number of secondaries follow by zone transfer. The register shows the roles and the zone serials and tells *"transfer still running"* from *"really differs"*. No zones are ever created or deleted by the app.
 - **Finds drift:** a name that resolves internally but has no proxy host, a proxy host without internal DNS, DNS servers that disagree, certificates about to expire, dead targets.
 - **Changes are never direct.** Every change becomes a *preview* (before/after), needs a confirmation, takes a *snapshot* of the affected system, is applied, **verified** (resolution/HTTP), and **rolled back automatically** if the check fails. Deleting and protected names require typing the name.
 - **Create** single entries or a whole service in one go (internal DNS + proxy host + certificate + public DNS). **Request, renew and delete certificates** (Let's Encrypt via NPMplus, DNS or HTTP challenge, wildcard).
@@ -47,7 +48,7 @@ Kubernetes example with NetworkPolicies: [deploy/kubernetes/dnsmaster.example.ya
 
 | What | Where |
 |---|---|
-| zones, servers, URLs, who may log in, protected names, which adapter fills which role | `config.yaml` |
+| zones, servers (one primary, any number of secondaries for Technitium), URLs, who may log in, protected names, which adapter fills which role | `config.yaml` |
 | tokens, passwords, OIDC client secret, emergency token | environment / `.env` |
 | write mode | `schreiben:` (start value), then the switch in *Settings* (stored in the database) |
 
@@ -77,9 +78,9 @@ Layout: `server/dnsmaster/` (FastAPI, SQLite), `server/dnsmaster/adapters/`, `we
 
 - Neutral role names instead of the historical `cloudflare/technitium/npm/keycloak` (API v2).
 - More adapters: AdGuard Home, Pi-hole, GoDaddy, Hetzner DNS, Route 53, Caddy/Traefik, nginx.
-- Zone consolidation helper (many single-name zones → one zone) with export.
+- Zone consolidation helper (many single-name zones → one zone) with export (the zone model itself is built in since 0.2.0, see [docs/ADAPTER.md](docs/ADAPTER.md)).
 - English UI (i18n) and English identifiers.
-- Zone transfer setup for Technitium (primary/secondary).
+- Optional automatic zone-transfer setup (today a one-time manual step in Technitium).
 
 ## License
 
@@ -100,6 +101,7 @@ Selbst gehostete Web-App im Stil eines alten Amtsbuchs (Papier, Tinte, Linien, S
 ## Was es kann
 
 - **Register** aller Namen aus deinen Systemen zusammengeführt: öffentlich (Cloudflare), intern (Technitium), Proxy-Host (NPMplus), Zertifikat, SSO-Client, Erreichbarkeit. Filter nach Art und Status; vier Siegel **CF · DNS · NPM · TLS** zeigen, wo ein Eintrag existiert.
+- **Interner DNS im Zonenmodell:** ein Primärserver (Technitium) ist die Wahrheit und der einzige, auf dem geschrieben wird; beliebig viele Sekundärserver folgen per Zonenübertragung. Das Register zeigt die Rollen und die Zonenserien und unterscheidet „Übertragung läuft“ von „weicht wirklich ab“. Die App legt nie Zonen an oder löscht sie.
 - **Findet Abweichungen:** Name löst intern, hat aber keinen Proxy-Host; Proxy-Host ohne internen DNS; DNS-Server, die sich widersprechen; ablaufende Zertifikate; tote Ziele.
 - **Nie direkt ändern:** Vorschau (vorher/nachher) → Bestätigung → Schnappschuss des Systems → Anwenden → **Prüfen** → bei Fehler **automatisch zurückrollen**. Löschen und geschützte Namen verlangen, dass man den Namen tippt.
 - **Anlegen** einzelner Einträge oder eines ganzen Dienstes in einem Rutsch (interner DNS + Proxy-Host + Zertifikat + öffentlicher DNS). **Zertifikate beantragen, erneuern, löschen** (Let's Encrypt über NPMplus, DNS- oder HTTP-Challenge, Wildcard).

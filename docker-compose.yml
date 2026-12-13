@@ -2,7 +2,7 @@
 services:
   namensregister:
     build: {context: ., dockerfile: deploy/Dockerfile}
-    image: namensregister:0.1.0
+    image: namensregister:0.2.0
     restart: unless-stopped
     ports: ["${PORT:-8780}:8780"]
     env_file: .env

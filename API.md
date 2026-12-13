@@ -11,14 +11,14 @@ Der Server hat einen **Betriebsmodus**: `lesen` (Schreib-Endpunkte antworten `40
 - Status eines Namens: `ok`, `abweichend` (Systeme widersprechen sich), `veraltet` (Ziel antwortet nicht/zeigt auf abgeschaltetes), `unvollstaendig` (z. B. intern ohne DNS), `geschuetzt`.
 
 ## Lesen
-- `GET /api/ich` → `{"name":"admin","modus":"lesen|schreiben","csrf":"…","version":"0.1.0","adapter":[{"system":"cloudflare|technitium|npm|keycloak","ok":true,"meldung":"…","zuletzt":"…"}]}`
+- `GET /api/ich` → `{"name":"admin","modus":"lesen|schreiben","csrf":"…","version":"0.2.0","adapter":[{"system":"cloudflare|technitium|npm|keycloak","ok":true,"meldung":"…","zuletzt":"…"}]}`
 - `GET /api/eintraege?art=&status=&suche=&system=` → Liste:
 ```json
 {"name":"wiki.example.com","zone":"example.com","art":"beides","status":"unvollstaendig","verwaltet":false,
  "ziel":{"schema":"http","host":"198.51.100.250","port":8080},
  "quellen":{
    "cloudflare":{"vorhanden":true,"typ":"CNAME","inhalt":"example.com","proxied":false,"id":"…"},
-   "technitium":{"vorhanden":false,"ip":null,"server":{"80":false,"81":false}},
+   "technitium":{"vorhanden":false,"ip":null,"server":{"ns1":false,"ns2":false},"primaer":"ns1","serien":{"ns1":30,"ns2":30},"uebertragung_laeuft":false},
    "npm":{"vorhanden":true,"id":24,"zugriff":"offen|nur-lan|liste:<name>","zertifikat_id":2,"ssl_erzwungen":true,"aktiv":true}},
  "zertifikat":{"id":2,"gueltig_bis":"2026-12-17T16:19:35+01:00","tage":5,"name":"*.example.com"},
  "sso":{"keycloak_client":"xwiki","aktiv":true},
@@ -26,7 +26,7 @@ Der Server hat einen **Betriebsmodus**: `lesen` (Schreib-Endpunkte antworten `40
  "hinweise":["Intern nicht aufgelöst (Technitium fehlt)"]}
 ```
 - `GET /api/eintraege/{name}` → wie oben plus `"verlauf":[{"zeit":"…","akteur":"admin","aktion":"…"}]`, `"roh":{"cloudflare":[…],"technitium":[…],"npm":{…}}` (nur Einträge zu diesem Namen, keine Secrets).
-- `GET /api/zonen` → `[{"system":"cloudflare|technitium","name":"example.com","typ":"Primary|Secondary|…","eintraege":28,"status":"…"}]`
+- `GET /api/zonen` → `[{"system":"cloudflare|technitium","name":"example.com","typ":"Primary|Secondary|…","eintraege":28,"status":"ok|uebertragung","server":"ns1","serie":30}]` (bei Technitium je Server und Zone; `status` `uebertragung` = der Sekundärserver hinkt, die Zonenübertragung läuft noch)
 - `GET /api/zertifikate` → `[{"id":2,"name":"example.com, *.example.com","anbieter":"letsencrypt","herausgeber":"…","domains":["example.com","*.example.com"],"gueltig_bis":"…","tage":5,"verwendet_von":["wiki.example.com",…],"erneuerung":"certbot/dns-cloudflare","letzter_versuch":"…"}]`
 - `GET /api/zugaenge` → Inventar der API-Zugänge **ohne Werte**: `[{"name":"Cloudflare API-Token","system":"cloudflare","rechte":["DNS Edit","Zone Read","Zone Write"],"geltungsbereich":"alle Zonen","ablauf":null,"zuletzt_geprueft":"…","ok":true,"tresor":"Passwortmanager: Cloudflare API-Token","hinweis":"Ablaufdatum fehlt"}]`
 - `GET /api/abweichungen` → Liste der Namen mit Status ≠ ok und je Abweichung ein Satz.
@@ -57,3 +57,9 @@ Zweistufig: erst **Vorschau**, dann **Anwenden**. Nie direkt schreiben.
 - **`POST /api/neuer-dienst/vorschau`**: `art` jetzt `intern` (Technitium + Proxy, nur LAN), `oeffentlich` (Cloudflare + Proxy), `beides` (alle drei). Was es in einem System schon gibt, wird übersprungen (`uebersprungen: ["technitium: gibt es schon"]`); gibt es alles schon: `409 existiert`. Ohne `zertifikat_id` wird ein vorhandenes passendes (genau oder Wildcard) gewählt.
 - **`GET/PUT /api/einstellungen`** enthält `schreiben` (bool, siehe oben). Änderungen am Schalter stehen im Protokoll (`schreiben-an`/`schreiben-aus`).
 - Fehlerkürzel: `in_benutzung` (409), `ungueltig`/`zone_unbekannt`/`daten_fehlen` (400), `existiert`/`nicht_gefunden` (409), sonst 502.
+
+## 0.2.0 (Technitium im Zonenmodell)
+- `quellen.technitium.server` ist ein Objekt `{<Server-Kennung>: true|false}` (Kennungen aus der Konfiguration, zum Beispiel `ns1`, `ns2`). Neu: `primaer` (Kennung des Primärservers), `serien` (SOA-Zonenserie je Server), `uebertragung_laeuft` (ein Sekundärserver hinkt).
+- Status/Hinweise: Fehlt ein Eintrag auf einem Sekundärserver, dessen Zonenserie **kleiner** ist als die des Primärservers, ist das **kein** `abweichend`, sondern der Hinweis „Zonenübertragung läuft“. Bei gleicher Serie ist es `abweichend`. Der Primärserver ist die Wahrheit.
+- Schreiben: Der Dienst ändert Technitium nur auf dem Primärserver (Eintrag in seiner Zone, nie Zonen anlegen oder löschen) und prüft danach mit Wartezeit, ob die Sekundärserver gleich antworten (einmaliger `zones/resync`). Eine Änderung, die ein Sekundärserver noch nicht hat, wird gemeldet und nicht zurückgerollt.
+- `GET /api/zonen`: neue Felder `server`, `serie`, Status `uebertragung`.

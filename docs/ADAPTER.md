@@ -50,7 +50,17 @@ Rules: no secrets in steps, snapshots, logs or exceptions; timeouts on every net
 
 ### Add a new proxy or resolver (example: AdGuard Home as internal DNS)
 
-Fill the role `technitium` (internal DNS): `lesen()` returns `{server_id: [entry]}` with `entry = {name, typ, inhalt, ttl, zone}`; the core merges the servers by `server_id`, shows "not on all servers", and compares. If your resolver has no zones, set `zone` to the name's registrable domain. A reverse proxy (role `npm`) must additionally provide `lesen() -> {"hosts", "weiterleitungen", "zertifikate", "listen"}` as the NPM adapter does; see `adapters/npm.py` and `tests/fixtures/npm.json`.
+Fill the role `technitium` (internal DNS): `lesen()` returns `{server_id: [entry]}` with `entry = {name, typ, inhalt, ttl, zone, zone_typ, serien}`; the core merges the servers by `server_id` and compares. `serien` is `{server_id: zone serial}` (optional): with it the core can tell *"zone transfer still running"* (secondary serial < primary serial) from *"really differs"* (same serial, different content). The first server in the config (or `primaer:`) is the **primary**: it is the source of truth, and an adapter must write **only there**. If your resolver has no zones, set `zone` to the name's registrable domain. A reverse proxy (role `npm`) must additionally provide `lesen() -> {"hosts", "weiterleitungen", "zertifikate", "listen"}` as the NPM adapter does; see `adapters/npm.py` and `tests/fixtures/npm.json`.
+
+
+### Internal DNS in the zone model (built-in Technitium adapter)
+
+- **One primary, any number of secondaries.** `adapter.technitium.primaer` names the primary (default: the first `server`). Entries are *records inside zones* (`example.com`, `lan.example.com`); there is one zone per domain, not one zone per name.
+- **Writing only on the primary.** `anwenden()` adds, replaces or removes the record in its zone. Any write call to a secondary (`zones/records/*`, `zones/create`, `zones/delete`, `zones/options/set`) is **refused in code** (`technitium_sekundaer`); only `zones/resync` (start a transfer) is allowed on a secondary.
+- **No zones are created or deleted.** A name without a matching zone on the primary is rejected (`zone_unbekannt`). `zonen:` in the config limits which zones are touched; their apex names are protected. `interne_zonen:` marks zones that exist only on your network (kind *internal* even without a proxy host).
+- **After a write, `pruefen()`** checks the primary immediately and then waits up to `warten_s` seconds (default 20, every `pruefabstand_s`) for every secondary to answer the same. After half of that time it triggers one `zones/resync`. A secondary that is still behind is **reported, not rolled back** (the change is correct on the primary). Zone serials (SOA) are read to explain why.
+- **One-time setup in Technitium:** on the primary set the zone option `zoneTransfer=UseSpecifiedNetworkACL` with the secondaries' addresses and `notify=SpecifiedNameServers` with the same addresses; on each secondary create the same zone with type *Secondary* and the primary as source. Check that the serials match. Technitium API tokens: one per server (`TN_TOKEN_<ID>`), certificate fingerprints in `TN_PIN_<ID>`.
+- **Migrating from many single-name zones** (an old AdGuard-style layout) to one zone per domain is a one-off job you do in Technitium: add the records to the parent zone, check the answers are unchanged, then delete the child zones, take an export first (`POST /api/export`).
 
 ### Test requirements
 
@@ -91,7 +101,16 @@ Regeln: keine Secrets in Schritten, Schnappschüssen, Logs oder Fehlermeldungen;
 
 ### Neuen Proxy oder Resolver hinzufügen (Beispiel AdGuard Home als interner DNS)
 
-Die Rolle `technitium` füllen: `lesen()` liefert `{server_id: [eintrag]}` mit `eintrag = {name, typ, inhalt, ttl, zone}`. Ein Reverse-Proxy (Rolle `npm`) liefert zusätzlich `{"hosts", "weiterleitungen", "zertifikate", "listen"}`, siehe `adapters/npm.py` und `tests/fixtures/npm.json`.
+Die Rolle `technitium` füllen: `lesen()` liefert `{server_id: [eintrag]}` mit `eintrag = {name, typ, inhalt, ttl, zone, zone_typ, serien}`. `serien` ist `{server_id: Zonenserie}` (optional): damit unterscheidet der Kern „Zonenübertragung läuft noch“ (Serie Sekundär < Serie Primär) von „weicht wirklich ab“ (gleiche Serie, anderer Inhalt). Der erste Server in der Konfiguration (oder `primaer:`) ist der **Primärserver**: er ist die Wahrheit, und ein Adapter schreibt **nur dort**. Ein Reverse-Proxy (Rolle `npm`) liefert zusätzlich `{"hosts", "weiterleitungen", "zertifikate", "listen"}`, siehe `adapters/npm.py` und `tests/fixtures/npm.json`.
+
+### Interner DNS im Zonenmodell (eingebauter Technitium-Adapter)
+
+- **Ein Primär, beliebig viele Sekundär.** `adapter.technitium.primaer` nennt den Primärserver (Vorgabe: der erste `server`). Einträge sind *Datensätze in Zonen* (`example.com`, `lan.example.com`), eine Zone je Domain, nicht je Name.
+- **Schreiben nur auf dem Primärserver.** `anwenden()` fügt den Datensatz in seiner Zone hinzu, ersetzt oder entfernt ihn. Jeder schreibende Aufruf auf einen Sekundärserver (`zones/records/*`, `zones/create`, `zones/delete`, `zones/options/set`) wird **im Code verweigert** (`technitium_sekundaer`); erlaubt ist dort nur `zones/resync` (Übertragung anstoßen).
+- **Es werden nie Zonen angelegt oder gelöscht.** Ein Name ohne passende Zone auf dem Primärserver wird abgelehnt (`zone_unbekannt`). `zonen:` begrenzt, welche Zonen angefasst werden; ihre Hauptnamen sind geschützt. `interne_zonen:` markiert Zonen, die es nur im eigenen Netz gibt (Art *intern* auch ohne Proxy-Host).
+- **Nach dem Schreiben prüft `pruefen()`** den Primärserver sofort und wartet dann bis zu `warten_s` Sekunden (Vorgabe 20, Abstand `pruefabstand_s`), bis jeder Sekundärserver dasselbe antwortet. Nach der halben Zeit wird einmal `zones/resync` angestoßen. Ein Sekundärserver, der noch hinterherhinkt, wird **gemeldet, nicht zurückgerollt** (die Änderung ist auf dem Primärserver richtig). Die Zonenserien (SOA) erklären, warum.
+- **Einmalige Einrichtung in Technitium:** auf dem Primärserver an der Zone `zoneTransfer=UseSpecifiedNetworkACL` mit den Adressen der Sekundärserver und `notify=SpecifiedNameServers` mit denselben Adressen; auf jedem Sekundärserver dieselbe Zone vom Typ *Secondary* mit dem Primärserver als Quelle anlegen. Prüfen, dass die Serien übereinstimmen. API-Token: eins je Server (`TN_TOKEN_<ID>`), Zertifikat-Fingerabdrücke in `TN_PIN_<ID>`.
+- **Umstellung von vielen Einzelzonen** (altes AdGuard-Layout) auf eine Zone je Domain machst du einmalig in Technitium: Datensätze in die Elternzone eintragen, prüfen, dass sich keine Antwort ändert, dann die Unterzonen löschen; vorher Export (`POST /api/export`).
 
 ### Testvorgaben
 

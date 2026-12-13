@@ -16,7 +16,19 @@ geschuetzte_praefixe: []           # Erste Namensteile, die nur angezeigt werden
 # Wo liegt welches Secret? Nur ein Text für die Seite „Zugänge“, nie ein Wert.
 tresor:
   cloudflare: "Passwortmanager: Cloudflare API-Token"
-  technitium: "Passwortmanager: Technitium-Token"
+  technitium:
+    typ: technitium
+    proxy_ip: 192.0.2.10                       # interne Namen zeigen auf diese Proxy-Adresse
+    # Zonenmodell: EIN Primärserver (dort steht die Wahrheit, nur dort wird geschrieben) und beliebig viele Sekundärserver
+    # (Zonenübertragung, nur lesen/vergleichen). Token und Fingerabdruck stehen in der Umgebung (TN_TOKEN_<ID>, TN_PIN_<ID>).
+    primaer: ns1                               # Kennung des Primärservers (Vorgabe: der erste Eintrag unter server)
+    server:
+      - {id: ns1, url: "https://192.0.2.53:53443"}
+      - {id: ns2, url: "https://192.0.2.54:53443"}
+    zonen: [example.com, lan.example.com]      # nur diese Zonen werden angefasst; ihre Hauptnamen (Apex) sind geschützt. Leer = alle Zonen des Primärservers
+    interne_zonen: [lan.example.com]           # Namen dieser Zonen gibt es nur im Heimnetz (Art „intern“ auch ohne Proxy-Host)
+    warten_s: 20                               # so lange bekommen Sekundärserver nach einer Änderung für die Zonenübertragung
+    pruefabstand_s: 2                          # Abstand der Prüfungen währenddessen (nach der Hälfte der Zeit wird einmal zones/resync angestoßen)
   npm: "Passwortmanager: NPMplus App-Benutzer"
 
 # Anbieter je Rolle. Rollen: cloudflare (öffentlicher DNS), technitium (interner DNS), npm (Reverse-Proxy), keycloak (SSO, nur lesend).

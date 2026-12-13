@@ -38,7 +38,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: namensregister
-          image: namensregister:0.1.0                      # eigenes Image bauen und in deine Registry schieben
+          image: namensregister:0.2.0                      # eigenes Image bauen und in deine Registry schieben
           ports: [{containerPort: 8780}]
           env:
             - {name: DNSMASTER_CONFIG, value: /config/config.yaml}

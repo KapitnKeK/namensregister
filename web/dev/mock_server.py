@@ -164,7 +164,7 @@ def ich():
     for s, m in (("cloudflare", "Zonen lesbar"), ("technitium", "alle Server antworten"), ("npm", "19 Hosts"), ("keycloak", "Anmeldung bereit")):
         aus = s in ZUSTAND["adapter_aus"]
         ad.append({"system": s, "ok": not aus, "meldung": "Zeitüberschreitung" if aus else m, "zuletzt": (JETZT() - timedelta(minutes=1)).isoformat()})
-    return {"name": "admin", "modus": ZUSTAND["modus"], "csrf": CSRF, "version": "0.1.0-mock", "titel": "Demo", "adapter": ad}
+    return {"name": "admin", "modus": ZUSTAND["modus"], "csrf": CSRF, "version": "0.2.0-mock", "titel": "Demo", "adapter": ad}
 
 
 # ---------- Vorschau / Anwenden ----------
